@@ -1,0 +1,46 @@
+class Neuron: 
+    def __init__(self, val, target): 
+        self.val=val 
+        self.target=target 
+        self.out=0 
+        self.w0=0 
+        self.wi=0 
+ 
+def sigmoid(x): 
+    return 1/(1+np.exp(-x)) 
+ 
+def sigmoid_derivation(x): 
+    return x*(1-x) 
+ 
+import numpy as np 
+ 
+coeff=0.1 
+ 
+data=[] 
+for i in range(3): 
+    val=float(input(f"Enter input value{i+1}")) 
+    target=float(input(f"Enter target output for input{val}:")) 
+    data.append(Neuron(val, target)) 
+     
+for i in range(len(data)): 
+    if i==0: 
+        w0=-1.0 
+        wi=-0.3 
+    else: 
+        w0=data[i-1].w0 
+        wi=data[i-1].wi 
+         
+    aop=w0+(wi*data[i].val) 
+     
+    out=sigmoid(aop) 
+    data[i].out=out 
+     
+    delta=(data[i].target - out)*sigmoid_derivation(out) 
+    corr=coeff*delta*out 
+     
+    data[i].w0=w0+corr 
+    data[i].wi=wi+corr 
+     
+print("\nVALUE\tTarget\tActual\tW0\tW1") 
+for d in data: 
+    print(f"{d.val:2f}\t{d.target:.2f}\t{d.out:.4f}\t{d.w0:.4f}\t{d.wi:.4f}")
